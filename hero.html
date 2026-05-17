@@ -168,22 +168,25 @@
     50%      { opacity: .2; }
   }
 
-  h1 {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(2.8rem, 5.5vw, 5rem);
-    font-weight: 800;
-    line-height: 1.07;
-    letter-spacing: -.03em;
-    margin-bottom: 1.4rem;
-    opacity: 0;
-    animation: fadeUp .7s .6s forwards;
-  }
-  h1 span {
-  background: linear-gradient(135deg, var(--white) 30%, var(--cyan));
+h1 {
+  font-family: 'Syne', sans-serif;
+  /* Reduced from max 5rem to max 3.5rem for a much cleaner, subtle look */
+  font-size: clamp(2.2rem, 4vw, 3.5rem); 
+  /* Adjusted weight from 800 to 700 to make the text less aggressive */
+  font-weight: 700; 
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  margin-bottom: 1.2rem;
+  opacity: 0;
+  animation: fadeUp .7s .6s forwards;
+}
+
+h1 span {
+  /* Using your subtitle text color instead of the bright accent color to tone down the gradient contrast */
+  background: linear-gradient(135deg, var(--white) 40%, var(--text-sub));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-
   .subtitle {
     font-size: 1.05rem;
     color: var(--text-sub);
