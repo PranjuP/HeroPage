@@ -8,16 +8,21 @@
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  :root {
-    --navy-deep: #050d1f;
-    --navy-mid:  #0a1a3a;
-    --navy-light:#0e2452;
-    --blue-glow: #1e6fff;
-    --cyan:      #00d4ff;
-    --cyan-dim:  #00aacc;
-    --white:     #ffffff;
-    --text-sub:  #a8bdd6;
-  }
+ :root {
+  /* Core Backgrounds - Clean, light, and airy */
+  --navy-deep:   #f8fafc; /* Crisp, ultra-light slate white for the main body */
+  --navy-mid:    #edf2f7; /* Soft light gray for panels or secondary blocks */
+  --navy-light:  #e2e8f0; /* Border lines and subtle dividers */
+  
+  /* Vibrant Accents - Punchy Electric Violet/Pink & Electric Blue */
+  --blue-glow:   #4f46e5; /* Electric Indigo for primary depth and glow */
+  --cyan:        #ff007f; /* Vibrant Neon Pink/Magenta for CTA accents and highlights */
+  --cyan-dim:    #d9006c; /* Slightly darker pink for active/hover states */
+  
+  /* Text Colors - High contrast readability */
+  --white:       #0f172a; /* Dark slate text for headings (inverting the old white) */
+  --text-sub:    #475569; /* Muted slate for readable body descriptions */
+}
 
   html, body {
     height: 100%;
