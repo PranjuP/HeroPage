@@ -62,17 +62,16 @@
 
   /* subtle grid texture */
   .hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-    background-size: 60px 60px;
-    pointer-events: none;
-    opacity: 0;
-    animation: gridFadeIn 1.5s 0.5s forwards;
-  }
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px), 
+                    linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  opacity: 0;
+  animation: gridFadeIn 1.5s 0.5s forwards;
+}
 
   @keyframes glowPulse {
     from { opacity: .7; transform: translateY(-50%) scale(1); }
@@ -95,16 +94,15 @@
     animation: fadeDown .7s .1s forwards;
   }
 
-  .logo {
-    font-family: 'Syne', sans-serif;
-    font-size: 1.5rem;
-    font-weight: 800;
-    letter-spacing: -.02em;
-    background: linear-gradient(135deg, #fff 40%, var(--cyan));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
+.logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  background: linear-gradient(135deg, var(--white) 40%, var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
   .nav-links {
     display: flex;
     gap: 2.5rem;
@@ -130,10 +128,10 @@
     transition: background .25s, border-color .25s;
     backdrop-filter: blur(8px);
   }
-  .nav-cta:hover {
-    background: rgba(255,255,255,.16);
-    border-color: rgba(255,255,255,.35);
-  }
+ .nav-cta:hover {
+  background: var(--white);
+  color: #fff;
+}
 
   /* ── CONTENT ──────────────────────────────────── */
   .hero-content {
@@ -181,10 +179,10 @@
     animation: fadeUp .7s .6s forwards;
   }
   h1 span {
-    background: linear-gradient(135deg, #fff 30%, var(--cyan));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
+  background: linear-gradient(135deg, var(--white) 30%, var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 
   .subtitle {
     font-size: 1.05rem;
