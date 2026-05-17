@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mokssh — Hero</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy-deep: #050d1f;
+    --navy-mid:  #0a1a3a;
+    --navy-light:#0e2452;
+    --blue-glow: #1e6fff;
+    --cyan:      #00d4ff;
+    --cyan-dim:  #00aacc;
+    --white:     #ffffff;
+    --text-sub:  #a8bdd6;
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--navy-deep);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ─────────────────────────────────────── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    padding: 0 7vw;
+  }
+
+  /* radial glow behind cube */
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: 10%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 55vw;
+    height: 55vw;
+    background: radial-gradient(ellipse at center,
+      rgba(30,111,255,.35) 0%,
+      rgba(0,212,255,.12) 35%,
+      transparent 70%);
+    pointer-events: none;
+    animation: glowPulse 4s ease-in-out infinite alternate;
+  }
+
+  /* subtle grid texture */
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    opacity: 0;
+    animation: gridFadeIn 1.5s 0.5s forwards;
+  }
+
+  @keyframes glowPulse {
+    from { opacity: .7; transform: translateY(-50%) scale(1); }
+    to   { opacity: 1;  transform: translateY(-50%) scale(1.08); }
+  }
+  @keyframes gridFadeIn {
+    to { opacity: 1; }
+  }
+
+  /* ── NAV ──────────────────────────────────────── */
+  nav {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 7vw;
+    z-index: 10;
+    opacity: 0;
+    animation: fadeDown .7s .1s forwards;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    background: linear-gradient(135deg, #fff 40%, var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text-sub);
+    text-decoration: none;
+    font-size: .9rem;
+    letter-spacing: .04em;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: #fff; }
+
+  .nav-cta {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.18);
+    color: #fff;
+    padding: .55rem 1.4rem;
+    border-radius: 50px;
+    font-size: .88rem;
+    cursor: pointer;
+    transition: background .25s, border-color .25s;
+    backdrop-filter: blur(8px);
+  }
+  .nav-cta:hover {
+    background: rgba(255,255,255,.16);
+    border-color: rgba(255,255,255,.35);
+  }
+
+  /* ── CONTENT ──────────────────────────────────── */
+  .hero-content {
+    position: relative;
+    z-index: 5;
+    max-width: 560px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    background: rgba(0,212,255,.1);
+    border: 1px solid rgba(0,212,255,.3);
+    color: var(--cyan);
+    font-size: .78rem;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: .35rem .9rem;
+    border-radius: 50px;
+    margin-bottom: 1.6rem;
+    opacity: 0;
+    animation: fadeUp .6s .4s forwards;
+  }
+  .badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+    animation: blink 1.5s infinite;
+  }
+  @keyframes blink {
+    0%,100% { opacity: 1; }
+    50%      { opacity: .2; }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 5.5vw, 5rem);
+    font-weight: 800;
+    line-height: 1.07;
+    letter-spacing: -.03em;
+    margin-bottom: 1.4rem;
+    opacity: 0;
+    animation: fadeUp .7s .6s forwards;
+  }
+  h1 span {
+    background: linear-gradient(135deg, #fff 30%, var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .subtitle {
+    font-size: 1.05rem;
+    color: var(--text-sub);
+    line-height: 1.7;
+    max-width: 440px;
+    margin-bottom: 2.4rem;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp .7s .8s forwards;
+  }
+
+  .cta-row {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    opacity: 0;
+    animation: fadeUp .7s 1s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    background: transparent;
+    border: 1.5px solid var(--cyan);
+    color: var(--cyan);
+    padding: .75rem 1.8rem;
+    border-radius: 50px;
+    font-size: .95rem;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: color .3s;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--cyan);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .35s ease;
+    z-index: -1;
+  }
+  .btn-primary:hover { color: #000; }
+  .btn-primary:hover::before { transform: scaleX(1); }
+
+  .btn-arrow { font-size: 1.1rem; }
+
+  .btn-ghost {
+    color: var(--text-sub);
+    font-size: .9rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    transition: color .2s;
+  }
+  .btn-ghost:hover { color: #fff; }
+
+  /* ── 3-D GLASS CUBE ───────────────────────────── */
+  .cube-wrap {
+    position: absolute;
+    right: 8vw;
+    top: 50%;
+    transform: translateY(-50%);
+    width: clamp(280px, 38vw, 520px);
+    aspect-ratio: 1;
+    z-index: 4;
+    opacity: 0;
+    animation: cubeEnter 1.2s .5s cubic-bezier(.16,1,.3,1) forwards;
+  }
+
+  @keyframes cubeEnter {
+    from { opacity: 0; transform: translateY(-40%) scale(.8); }
+    to   { opacity: 1; transform: translateY(-50%) scale(1); }
+  }
+
+  .scene {
+    width: 100%; height: 100%;
+    perspective: 900px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cube-group {
+    position: relative;
+    width: 62%;
+    height: 62%;
+    transform-style: preserve-3d;
+    animation: rotateCube 14s linear infinite;
+  }
+
+  /* Floating drift on top of rotation */
+  .cube-wrap .scene { animation: floatDrift 6s ease-in-out infinite; }
+
+  @keyframes floatDrift {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-18px); }
+  }
+
+  @keyframes rotateCube {
+    from { transform: rotateX(-20deg) rotateY(0deg); }
+    to   { transform: rotateX(-20deg) rotateY(360deg); }
+  }
+
+  /* Build the big outer cube from 6 faces */
+  .face {
+    position: absolute;
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg,
+      rgba(0,180,255,.18) 0%,
+      rgba(0,80,200,.12) 50%,
+      rgba(0,180,255,.08) 100%);
+    border: 1px solid rgba(0,212,255,.35);
+    backdrop-filter: blur(4px);
+    box-shadow:
+      inset 0 0 30px rgba(0,212,255,.1),
+      0 0 20px rgba(0,212,255,.08);
+  }
+
+  /* Glass highlight streak */
+  .face::after {
+    content: '';
+    position: absolute;
+    top: 8%; left: 8%;
+    width: 35%; height: 35%;
+    background: linear-gradient(135deg,
+      rgba(255,255,255,.25) 0%,
+      rgba(255,255,255,.0) 100%);
+    border-radius: 2px;
+  }
+
+  .front  { transform: translateZ(calc(50% * 1)); }
+  .back   { transform: rotateY(180deg) translateZ(calc(50% * 1)); }
+  .right  { transform: rotateY(90deg)  translateZ(calc(50% * 1)); }
+  .left   { transform: rotateY(-90deg) translateZ(calc(50% * 1)); }
+  .top    { transform: rotateX(90deg)  translateZ(calc(50% * 1)); }
+  .bottom { transform: rotateX(-90deg) translateZ(calc(50% * 1)); }
+
+  /* Inner smaller cube (glass-within-glass) */
+  .inner-cube {
+    position: absolute;
+    width: 55%; height: 55%;
+    top: 22.5%; left: 22.5%;
+    transform-style: preserve-3d;
+    animation: rotateCubeInner 9s linear infinite reverse;
+  }
+
+  @keyframes rotateCubeInner {
+    from { transform: rotateX(30deg) rotateY(0deg); }
+    to   { transform: rotateX(30deg) rotateY(360deg); }
+  }
+
+  .inner-cube .face {
+    background: linear-gradient(135deg,
+      rgba(0,212,255,.25) 0%,
+      rgba(0,120,255,.15) 100%);
+    border-color: rgba(0,212,255,.55);
+    box-shadow:
+      inset 0 0 20px rgba(0,212,255,.25),
+      0 0 35px rgba(0,212,255,.2);
+  }
+
+  /* Orbiting ring */
+  .orbit-ring {
+    position: absolute;
+    width: 125%; height: 125%;
+    top: -12.5%; left: -12.5%;
+    border-radius: 50%;
+    border: 1px dashed rgba(0,212,255,.2);
+    animation: orbitSpin 20s linear infinite;
+    transform-style: preserve-3d;
+    transform: rotateX(75deg);
+  }
+  .orbit-ring::after {
+    content: '';
+    position: absolute;
+    width: 8px; height: 8px;
+    background: var(--cyan);
+    border-radius: 50%;
+    top: -4px; left: 50%;
+    box-shadow: 0 0 12px var(--cyan), 0 0 24px var(--cyan);
+  }
+  @keyframes orbitSpin {
+    from { transform: rotateX(75deg) rotateZ(0deg); }
+    to   { transform: rotateX(75deg) rotateZ(360deg); }
+  }
+
+  /* ── INVESTORS ────────────────────────────────── */
+  .investors {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 2.2rem 7vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.4rem;
+    z-index: 5;
+    border-top: 1px solid rgba(255,255,255,.06);
+    opacity: 0;
+    animation: fadeUp .7s 1.3s forwards;
+  }
+
+  .investors-label {
+    font-size: .78rem;
+    color: var(--text-sub);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .investors-logos {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+  }
+
+  .inv-logo {
+    font-size: .82rem;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.4);
+    transition: color .25s;
+    white-space: nowrap;
+  }
+  .inv-logo:hover { color: rgba(255,255,255,.8); }
+
+  .inv-logo b { font-weight: 800; }
+
+  /* ── KEYFRAMES ────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ───────────────────────────────── */
+  @media (max-width: 768px) {
+    .cube-wrap {
+      position: relative;
+      right: auto;
+      top: auto;
+      transform: none;
+      width: 70vw;
+      max-width: 320px;
+      margin: 2rem auto 0;
+      animation: cubeEnterMobile 1.2s .5s cubic-bezier(.16,1,.3,1) forwards;
+    }
+    @keyframes cubeEnterMobile {
+      from { opacity: 0; transform: scale(.8); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    .hero {
+      flex-direction: column;
+      align-items: center;
+      padding-top: 100px;
+      padding-bottom: 160px;
+      text-align: center;
+    }
+    .hero::before { display: none; }
+    .hero-content { max-width: 100%; }
+    .subtitle { max-width: 100%; }
+    .cta-row { justify-content: center; }
+    nav { flex-wrap: wrap; gap: .5rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Mokssh</div>
+  <ul class="nav-links">
+    <li><a href="#">Product</a></li>
+    <li><a href="#">How it works</a></li>
+    <li><a href="#">Pricing</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <button class="nav-cta">Get in touch</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+  <!-- Left content -->
+  <div class="hero-content">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      Now in early access
+    </div>
+
+    <h1>The Future of<br /><span>Family Finance</span></h1>
+
+    <p class="subtitle">
+      Radically simplify how families plan, protect, and grow their wealth — saving you hours every week.
+    </p>
+
+    <div class="cta-row">
+      <button class="btn-primary">
+        <span class="btn-arrow">↳</span> Join Waitlist
+      </button>
+      <button class="btn-ghost">Watch demo →</button>
+    </div>
+  </div>
+
+  <!-- 3D Cube -->
+  <div class="cube-wrap">
+    <div class="scene">
+      <div class="cube-group">
+        <!-- Outer cube faces -->
+        <div class="face front"></div>
+        <div class="face back"></div>
+        <div class="face right"></div>
+        <div class="face left"></div>
+        <div class="face top"></div>
+        <div class="face bottom"></div>
+
+        <!-- Inner cube -->
+        <div class="inner-cube">
+          <div class="face front"></div>
+          <div class="face back"></div>
+          <div class="face right"></div>
+          <div class="face left"></div>
+          <div class="face top"></div>
+          <div class="face bottom"></div>
+        </div>
+
+        <!-- Orbiting ring -->
+        <div class="orbit-ring"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Investors -->
+  <div class="investors">
+    <span class="investors-label">Backed by leading institutional investors</span>
+    <div class="investors-logos">
+      <span class="inv-logo"><b>FINTECH</b><br>COLLECTIVE</span>
+      <span class="inv-logo"><b>Stand</b>Up</span>
+      <span class="inv-logo"><b>//WATERTOWER</b> VENTURES</span>
+      <span class="inv-logo"><b>A</b>NTLER</span>
+    </div>
+  </div>
+
+</section>
+
+</body>
+</html>
